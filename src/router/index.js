@@ -1,29 +1,26 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import Vue from 'vue'
+import Router from 'vue-router'
 import Home from '../views/home.vue'
 
+Vue.use(Router)
 
-export const routes = [
-  {
-    path: '/',
-    name: 'Home',
-    component: Home
-  },
-  {
-    path: '/login',
-    name: 'Login',
-    component: () => import('../views/login.vue')
-  },
-  {
-    path: '/About',
-    name: 'About',
-    component: () => import('../views/About.vue')
-  }
-]
-
-export const router = createRouter({
-  
-  history: createWebHistory(process.env.BASE_URL),
-  routes
+export default new Router({
+  mode: 'history',
+  routes: [
+    {
+      path: '/',
+      name: 'Home',
+      component: Home
+    },
+    {
+      path: '/login',
+      name: 'Login',
+      component: () => import('../views/login.vue')
+    },
+    {
+      path: '/About',
+      name: 'About',
+      component: () => import('../views/About.vue')
+    }
+  ]
 })
-
-export default router
